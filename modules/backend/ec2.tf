@@ -7,7 +7,7 @@ resource "aws_key_pair" "key_pair" {
   public_key = var.public_key
 }
 
-resource "aws_instance" "app_server" {
+resource "aws_instance" "app" {
   # Ubuntu, 24.04, arm64
   ami                    = "ami-02f607855bfce66b6"
   instance_type          = "t4g.small"
@@ -18,11 +18,11 @@ resource "aws_instance" "app_server" {
   iam_instance_profile   = aws_iam_instance_profile.deploy.name
 
   tags = {
-    Name = "app_server"
+    Name = "app"
   }
 }
 
-resource "aws_eip" "app_server_ip" {
-  instance = aws_instance.app_server.id
+resource "aws_eip" "app_ip" {
+  instance = aws_instance.app.id
   domain   = "vpc"
 }

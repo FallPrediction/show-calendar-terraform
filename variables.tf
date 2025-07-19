@@ -3,10 +3,12 @@ variable "public_key" {
   sensitive = true
 }
 
+# only lowercase alphanumeric characters and hyphens allowed
 variable "backend_revision_bucket" {
   type = string
 }
 
+# only lowercase alphanumeric characters and hyphens allowed
 variable "app_media_bucket" {
   type = string
 }
