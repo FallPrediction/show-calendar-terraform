@@ -21,6 +21,29 @@ provider "aws" {
     }
   }
 }
+provider "aws" {
+  alias  = "us-east-1"
+  region = "us-east-1"
+
+  default_tags {
+    tags = {
+      Creator     = "FallPrediction"
+      Environment = "Test"
+      Service     = "Souflair Frontend CloudFront"
+    }
+  }
+}
+
+module "acm" {
+  source = "./modules/acm"
+
+  acm_domain_name = var.acm_domain_name
+  host_zone_id    = var.host_zone_id
+
+  providers = {
+    aws = aws.us-east-1
+  }
+}
 
 module "media" {
   source = "./modules/media"
@@ -42,7 +65,27 @@ module "backend" {
   }
 
   depends_on = [
-    module.media
+    module.media,
+    module.acm
+  ]
+}
+
+module "frontend" {
+  source = "./modules/frontend"
+
+  acm_domain_name          = var.acm_domain_name
+  host_zone_id             = var.host_zone_id
+  aws_acm_certificate_arn  = module.acm.aws_acm_certificate_arn
+  ec2_public_IPv4_DNS      = module.backend.app_server_public_ip
+  frontend_revision_bucket = var.frontend_revision_bucket
+
+  providers = {
+    aws = aws.ap-south-1
+  }
+
+  depends_on = [
+    module.acm,
+    module.backend
   ]
 }
 
