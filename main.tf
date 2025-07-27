@@ -63,11 +63,6 @@ module "backend" {
   providers = {
     aws = aws.ap-south-1
   }
-
-  depends_on = [
-    module.media,
-    module.acm
-  ]
 }
 
 module "frontend" {
