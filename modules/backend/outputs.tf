@@ -12,3 +12,7 @@ output "app_server_public_ip" {
   description = "Public IP address of App server"
   value       = aws_eip.app_ip.public_ip
 }
+
+output "vpc_id" {
+  value       = aws_vpc.vpc.id
+}

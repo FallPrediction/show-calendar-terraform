@@ -65,6 +65,21 @@ module "backend" {
   }
 }
 
+module "rds" {
+  source = "./modules/rds"
+
+  vpc_id = module.backend.vpc_id
+  db_password = var.db_password
+
+  providers = {
+    aws = aws.ap-south-1
+  }
+
+  depends_on = [
+    module.backend
+  ]
+}
+
 module "frontend" {
   source = "./modules/frontend"
 

@@ -26,3 +26,8 @@ variable "backend_revision_bucket" {
 variable "app_media_bucket" {
   type = string
 }
+
+variable "db_password" {
+  type = string
+  sensitive = true
+}
