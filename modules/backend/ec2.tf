@@ -18,7 +18,7 @@ resource "aws_instance" "app" {
   iam_instance_profile   = aws_iam_instance_profile.deploy.name
 
   tags = {
-    Name = "app"
+    Name = "souflair"
   }
 }
 
