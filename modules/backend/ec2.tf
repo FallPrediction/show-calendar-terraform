@@ -10,7 +10,7 @@ resource "aws_key_pair" "key_pair" {
 resource "aws_instance" "app" {
   # Ubuntu, 24.04, arm64
   ami                    = "ami-02f607855bfce66b6"
-  instance_type          = "t4g.small"
+  instance_type          = "t4g.micro"
   availability_zone      = data.aws_availability_zones.available.names[0]
   vpc_security_group_ids = [aws_security_group.public.id]
   subnet_id              = aws_subnet.public.id
