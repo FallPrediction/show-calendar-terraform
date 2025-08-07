@@ -1,3 +1,4 @@
+# Trusted entities
 data "aws_iam_policy_document" "deploy" {
   statement {
     actions = ["sts:AssumeRole"]
