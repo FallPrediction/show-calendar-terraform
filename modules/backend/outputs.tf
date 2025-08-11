@@ -18,9 +18,10 @@ output "vpc_id" {
 }
 
 output "subnet_id" {
-  value       = aws_subnet.private.id
+  value       = aws_subnet.private1.id
 }
 
-output "security_group_id" {
-  value       = aws_security_group.private.id
+output "nat_public_ip" {
+  description = "Public IP address of NAT"
+  value       = aws_eip.nat_ip.public_ip
 }

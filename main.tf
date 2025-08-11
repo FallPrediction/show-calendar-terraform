@@ -86,7 +86,6 @@ module "frontend" {
   acm_domain_name          = var.acm_domain_name
   host_zone_id             = var.host_zone_id
   aws_acm_certificate_arn  = module.acm.aws_acm_certificate_arn
-  ec2_public_IPv4_DNS      = module.backend.app_server_public_ip
   frontend_revision_bucket = var.frontend_revision_bucket
 
   providers = {
