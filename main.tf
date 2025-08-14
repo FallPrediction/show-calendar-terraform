@@ -113,3 +113,20 @@ module "deploy" {
     module.backend
   ]
 }
+
+module "alb" {
+  source = "./modules/alb"
+
+  public_subnet_ids = module.backend.public_subnet_ids
+  vpc_id = module.backend.vpc_id
+  public_security_group_id = module.backend.public_security_group_id
+  ec2_ids = module.backend.ec2_ids
+
+  providers = {
+    aws = aws.ap-south-1
+  }
+
+  depends_on = [
+    module.backend
+  ]
+}
