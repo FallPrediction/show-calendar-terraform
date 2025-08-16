@@ -88,6 +88,7 @@ module "frontend" {
   aws_acm_certificate_arn  = module.acm.aws_acm_certificate_arn
   frontend_revision_bucket = var.frontend_revision_bucket
   alb_dns_name = module.alb.alb_dns_name
+  cloudfront_custom_header = var.cloudfront_custom_header
 
   providers = {
     aws = aws.ap-south-1
@@ -124,6 +125,7 @@ module "alb" {
   ec2_ids = module.backend.ec2_ids
   acm_domain_name = var.acm_domain_name
   host_zone_id    = var.host_zone_id
+  cloudfront_custom_header = var.cloudfront_custom_header
 
   providers = {
     aws = aws.ap-south-1

@@ -38,6 +38,11 @@ resource "aws_cloudfront_distribution" "frontend" {
       origin_protocol_policy = "https-only"
       origin_ssl_protocols   = ["TLSv1.2"]
     }
+
+    custom_header {
+      name  = "CloudFront-Header"
+      value = var.cloudfront_custom_header
+    }
   }
 
   enabled             = true

@@ -21,3 +21,7 @@ variable "acm_domain_name" {
 variable "host_zone_id" {
   type    = string
 }
+
+variable "cloudfront_custom_header" {
+  type    = string
+}

@@ -20,3 +20,7 @@ variable "aws_acm_certificate_arn" {
 variable "alb_dns_name" {
   type    = string
 }
+
+variable "cloudfront_custom_header" {
+  type    = string
+}
