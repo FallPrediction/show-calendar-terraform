@@ -13,10 +13,10 @@ variable "frontend_revision_bucket" {
   type    = string
 }
 
-variable "ec2_public_IPv4_DNS" {
+variable "aws_acm_certificate_arn" {
   type    = string
 }
 
-variable "aws_acm_certificate_arn" {
+variable "alb_dns_name" {
   type    = string
 }

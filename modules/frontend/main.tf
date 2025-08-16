@@ -29,17 +29,16 @@ resource "aws_cloudfront_distribution" "frontend" {
     origin_id                = aws_s3_bucket.frontend_revision.bucket_regional_domain_name
   }
 
-  # EC2
-  # origin {
-  #   domain_name              = var.ec2_public_IPv4_DNS
-  #   origin_id                = var.ec2_public_IPv4_DNS
-  #   custom_origin_config {
-  #     http_port              = 80
-  #     https_port             = 443
-  #     origin_protocol_policy = "https-only"
-  #     origin_ssl_protocols   = ["TLSv1.2"]
-  #   }
-  # }
+  origin {
+    domain_name = var.alb_dns_name
+    origin_id   = var.alb_dns_name
+    custom_origin_config {
+      http_port              = 80
+      https_port             = 443
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols   = ["TLSv1.2"]
+    }
+  }
 
   enabled             = true
   is_ipv6_enabled     = true
@@ -57,20 +56,20 @@ resource "aws_cloudfront_distribution" "frontend" {
     cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6"
   }
 
-  # EC2
-  # ordered_cache_behavior {
-  #   path_pattern     = "/api/*"
-  #   allowed_methods  = ["HEAD", "GET", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
-  #   cached_methods   = ["HEAD", "GET", "OPTIONS"]
-  #   target_origin_id = var.ec2_public_IPv4_DNS
+  # ALB
+  ordered_cache_behavior {
+    path_pattern     = "/api/*"
+    allowed_methods  = ["HEAD", "GET", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+    cached_methods   = ["HEAD", "GET", "OPTIONS"]
+    target_origin_id = var.alb_dns_name
 
-  #   # CachingDisabled
-  #   cache_policy_id = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
+    # CachingDisabled
+    cache_policy_id = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
 
-  #   viewer_protocol_policy = "allow-all"
-  #   # AllViewer
-  #   origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3"
-  # }
+    viewer_protocol_policy = "allow-all"
+    # AllViewer
+    origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3"
+  }
 
   # S3
   ordered_cache_behavior {
