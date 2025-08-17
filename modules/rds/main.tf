@@ -58,17 +58,17 @@ resource "aws_route_table_association" "rds2" {
 }
 
 resource "aws_db_instance" "default" {
-  storage_type         = "gp3"
-  allocated_storage    = 20
-  db_name              = "postgres"
-  engine               = "postgres"
-  engine_version       = "17.4"
+  storage_type               = "gp3"
+  allocated_storage          = 20
+  db_name                    = "postgres"
+  engine                     = "postgres"
+  engine_version             = "17.4"
   auto_minor_version_upgrade = true
-  instance_class       = "db.t4g.micro"
-  username             = "postgres"
-  password             = var.db_password
-  skip_final_snapshot  = true
-  multi_az = false
-  db_subnet_group_name = aws_db_subnet_group.rds.name
-  vpc_security_group_ids = [aws_security_group.rds.id]
+  instance_class             = "db.t4g.micro"
+  username                   = "postgres"
+  password                   = var.db_password
+  skip_final_snapshot        = true
+  multi_az                   = false
+  db_subnet_group_name       = aws_db_subnet_group.rds.name
+  vpc_security_group_ids     = [aws_security_group.rds.id]
 }

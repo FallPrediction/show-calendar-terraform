@@ -9,7 +9,7 @@ output "aws_iam_role_deploy_arn" {
 }
 
 output "vpc_id" {
-  value       = aws_vpc.vpc.id
+  value = aws_vpc.vpc.id
 }
 
 output "public_security_group_id" {

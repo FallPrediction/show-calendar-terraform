@@ -84,7 +84,7 @@ resource "aws_cloudfront_distribution" "frontend" {
     target_origin_id = aws_s3_bucket.frontend_revision.bucket_regional_domain_name
 
     # CachingOptimized
-    cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6"
+    cache_policy_id        = "658327ea-f89d-4fab-a63d-7e88639e58f6"
     viewer_protocol_policy = "redirect-to-https"
   }
 
@@ -100,18 +100,18 @@ resource "aws_cloudfront_distribution" "frontend" {
 
   viewer_certificate {
     acm_certificate_arn = var.aws_acm_certificate_arn
-    ssl_support_method = "sni-only"
+    ssl_support_method  = "sni-only"
   }
 
   custom_error_response {
-    error_code            = 404
-    response_code         = 404
-    response_page_path    = "/index.html"
+    error_code         = 404
+    response_code      = 404
+    response_page_path = "/index.html"
   }
   custom_error_response {
-    error_code            = 403
-    response_code         = 403
-    response_page_path    = "/index.html"
+    error_code         = 403
+    response_code      = 403
+    response_page_path = "/index.html"
   }
 
   wait_for_deployment = false

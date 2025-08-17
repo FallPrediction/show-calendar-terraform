@@ -1,5 +1,5 @@
 variable "acm_domain_name" {
-  type    = string
+  type = string
 }
 
 variable "host_zone_id" {
@@ -28,10 +28,10 @@ variable "app_media_bucket" {
 }
 
 variable "db_password" {
-  type = string
+  type      = string
   sensitive = true
 }
 
 variable "cloudfront_custom_header" {
-  type    = string
+  type = string
 }

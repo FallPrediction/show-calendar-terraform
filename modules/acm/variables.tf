@@ -4,5 +4,5 @@ variable "acm_domain_name" {
 }
 
 variable "host_zone_id" {
-  type    = string
+  type = string
 }

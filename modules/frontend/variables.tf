@@ -4,7 +4,7 @@ variable "acm_domain_name" {
 }
 
 variable "host_zone_id" {
-  type    = string
+  type = string
 }
 
 variable "frontend_revision_bucket" {
@@ -14,13 +14,13 @@ variable "frontend_revision_bucket" {
 }
 
 variable "aws_acm_certificate_arn" {
-  type    = string
+  type = string
 }
 
 variable "alb_dns_name" {
-  type    = string
+  type = string
 }
 
 variable "cloudfront_custom_header" {
-  type    = string
+  type = string
 }
