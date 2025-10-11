@@ -9,3 +9,19 @@ variable "aws_iam_role_deploy_name" {
 variable "aws_iam_role_deploy_arn" {
   type = string
 }
+
+variable "aws_account_id" {
+  type = string
+}
+
+variable "github_org" {
+  type = string
+}
+
+variable "github_repository" {
+  type = string
+}
+
+variable "github_branch" {
+  type = string
+}

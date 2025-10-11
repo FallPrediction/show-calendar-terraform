@@ -106,6 +106,10 @@ module "deploy" {
   backend_revision_bucket  = var.backend_revision_bucket
   aws_iam_role_deploy_name = module.backend.aws_iam_role_deploy_name
   aws_iam_role_deploy_arn  = module.backend.aws_iam_role_deploy_arn
+  aws_account_id           = var.aws_account_id
+  github_org               = var.github_org
+  github_repository        = var.github_repository
+  github_branch            = var.github_branch
 
   providers = {
     aws = aws.ap-south-1
