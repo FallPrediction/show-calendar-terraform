@@ -74,6 +74,8 @@ resource "aws_cloudfront_distribution" "frontend" {
     viewer_protocol_policy = "allow-all"
     # AllViewer
     origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3"
+
+    compress = true
   }
 
   # S3
@@ -86,6 +88,8 @@ resource "aws_cloudfront_distribution" "frontend" {
     # CachingOptimized
     cache_policy_id        = "658327ea-f89d-4fab-a63d-7e88639e58f6"
     viewer_protocol_policy = "redirect-to-https"
+
+    compress = true
   }
 
   # Use North America, Europe, Asia, Middle East, and Africa
@@ -101,6 +105,7 @@ resource "aws_cloudfront_distribution" "frontend" {
   viewer_certificate {
     acm_certificate_arn = var.aws_acm_certificate_arn
     ssl_support_method  = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 
   custom_error_response {
