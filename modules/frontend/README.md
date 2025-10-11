@@ -1,0 +1,17 @@
+# 建立資源
+- S3 frontend-revision-bucket
+    - Bucket policy 指定 Cloudfront 有 GetObject 權限
+    - 開啟 Server-side encryption
+- Cloudfront
+    - Origin
+        - S3 bucket
+        - ALB
+    - SSL certificate 為指定的 ACM
+    - Alternate domain names 為指定 domain
+    - 價格等級為 北美、歐洲、亞洲、中東和非洲
+    - Behaviors
+        - Compress
+        - Redirect HTTP to HTTPS
+        - Allowed HTTP methods: GET, HEAD
+        - Cache Policy 為 CachingOptimized，從 console CloudFront > Policies > Cache 中點擊需要的 Policy，可以取得其 policy id
+    - Error pages 讓 403、404 皆導回 /index.html
