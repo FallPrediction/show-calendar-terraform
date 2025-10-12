@@ -25,3 +25,8 @@ variable "github_repository" {
 variable "github_branch" {
   type = string
 }
+
+variable "frontend_revision_bucket" {
+  default = "frontend-revision"
+  type    = string
+}

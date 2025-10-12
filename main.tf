@@ -110,6 +110,7 @@ module "deploy" {
   github_org               = var.github_org
   github_repository        = var.github_repository
   github_branch            = var.github_branch
+  frontend_revision_bucket = var.frontend_revision_bucket
 
   providers = {
     aws = aws.ap-south-1

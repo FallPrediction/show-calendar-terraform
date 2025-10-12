@@ -21,9 +21,9 @@ data "aws_iam_policy_document" "github_action_credential" {
     }
 
     condition {
-      test     = "ForAnyValue:StringEquals"
+      test     = "ForAnyValue:StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_org}/${var.github_repository}:ref:refs/heads/${var.github_branch}"]
+      values   = ["repo:${var.github_org}/${var.github_repository}:*"]
     }
 
     actions = [
@@ -36,13 +36,21 @@ data "aws_iam_policy_document" "github_action_s3" {
   statement {
     effect = "Allow"
     actions = [
-      "s3:PutObject",
-      "s3:GetObject",
       "s3:ListBucket",
-      "s3:DeleteObject",
     ]
     resources = [
-      "arn:aws:s3:::*",
+      "arn:aws:s3:::${var.frontend_revision_bucket}",
+    ]
+  }
+  statement {
+    effect = "Allow"
+    actions = [
+      "s3:DeleteObject",
+      "s3:GetObject",
+      "s3:PutObject",
+    ]
+    resources = [
+      "arn:aws:s3:::${var.frontend_revision_bucket}/*",
     ]
   }
 }
