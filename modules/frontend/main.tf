@@ -26,6 +26,7 @@ resource "aws_cloudfront_distribution" "frontend" {
   origin {
     domain_name              = aws_s3_bucket.frontend_revision.bucket_regional_domain_name
     origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
+    origin_path              = "/stage"
     origin_id                = aws_s3_bucket.frontend_revision.bucket_regional_domain_name
   }
 
