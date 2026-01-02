@@ -25,25 +25,9 @@ resource "aws_cloudfront_distribution" "frontend" {
   # S3
   origin {
     domain_name              = aws_s3_bucket.frontend_revision.bucket_regional_domain_name
-    origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
     origin_path              = "/stage"
+    origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
     origin_id                = aws_s3_bucket.frontend_revision.bucket_regional_domain_name
-  }
-
-  origin {
-    domain_name = var.alb_dns_name
-    origin_id   = var.alb_dns_name
-    custom_origin_config {
-      http_port              = 80
-      https_port             = 443
-      origin_protocol_policy = "https-only"
-      origin_ssl_protocols   = ["TLSv1.2"]
-    }
-
-    custom_header {
-      name  = "CloudFront-Header"
-      value = var.cloudfront_custom_header
-    }
   }
 
   enabled             = true
@@ -60,21 +44,6 @@ resource "aws_cloudfront_distribution" "frontend" {
     viewer_protocol_policy = "redirect-to-https"
     # CachingOptimized
     cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6"
-  }
-
-  # ALB
-  ordered_cache_behavior {
-    path_pattern     = "/api/*"
-    allowed_methods  = ["HEAD", "GET", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
-    cached_methods   = ["HEAD", "GET", "OPTIONS"]
-    target_origin_id = var.alb_dns_name
-
-    # CachingDisabled
-    cache_policy_id = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
-
-    viewer_protocol_policy = "allow-all"
-    # AllViewer
-    origin_request_policy_id = "216adef6-5c7f-47e4-b989-5492eafa07d3"
 
     compress = true
   }
@@ -149,16 +118,4 @@ data "aws_iam_policy_document" "frontend_revision" {
 resource "aws_s3_bucket_policy" "frontend_revision" {
   bucket = aws_s3_bucket.frontend_revision.id
   policy = data.aws_iam_policy_document.frontend_revision.json
-}
-
-resource "aws_route53_record" "app" {
-  zone_id = var.host_zone_id
-  name    = var.acm_domain_name
-  type    = "A"
-
-  alias {
-    name                   = aws_cloudfront_distribution.frontend.domain_name
-    zone_id                = aws_cloudfront_distribution.frontend.hosted_zone_id
-    evaluate_target_health = true
-  }
 }
