@@ -15,11 +15,27 @@ resource "aws_instance" "nat" {
   vpc_security_group_ids = [aws_security_group.nat.id]
   subnet_id              = aws_subnet.public1.id
   key_name               = aws_key_pair.key_pair.key_name
+  associate_public_ip_address = true
   source_dest_check      = false
   user_data              = file("iptable-nat.sh")
 
   tags = {
     Name = "nat"
+  }
+}
+
+resource "aws_instance" "bastion" {
+  # Amazon Linux 2023, arm64
+  ami                    = "ami-01b04c8bf1b7e7e07"
+  instance_type          = "t4g.micro"
+  availability_zone      = data.aws_availability_zones.available.names[0]
+  vpc_security_group_ids = [aws_security_group.bastion.id]
+  subnet_id              = aws_subnet.public1.id
+  key_name               = aws_key_pair.key_pair.key_name
+  associate_public_ip_address = true
+
+  tags = {
+    Name = "bastion"
   }
 }
 
@@ -53,9 +69,4 @@ resource "aws_instance" "app2" {
   tags = {
     Name = "souflair"
   }
-}
-
-resource "aws_eip" "nat_ip" {
-  instance = aws_instance.nat.id
-  domain   = "vpc"
 }
