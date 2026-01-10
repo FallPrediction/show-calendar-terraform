@@ -26,10 +26,6 @@ data "aws_iam_policy_document" "deploy" {
   }
 }
 
-data "aws_iam_policy" "s3" {
-  name = "AmazonS3FullAccess"
-}
-
 data "aws_iam_policy" "ssm_for_ec2" {
   name = "AmazonSSMManagedInstanceCore"
 }
@@ -37,11 +33,6 @@ data "aws_iam_policy" "ssm_for_ec2" {
 resource "aws_iam_role" "deploy" {
   name               = "deploy"
   assume_role_policy = data.aws_iam_policy_document.deploy.json
-}
-
-resource "aws_iam_role_policy_attachment" "s3" {
-  role       = aws_iam_role.deploy.name
-  policy_arn = data.aws_iam_policy.s3.arn
 }
 
 resource "aws_iam_role_policy_attachment" "ssm_for_ec2" {
